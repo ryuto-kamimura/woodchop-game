@@ -1,15 +1,19 @@
 # WoodChop — AI 開発ガイド
 
-このリポジトリは Unity 6.6 (URP / 3D) の「巻き割りゲーム」です。
-開発は AI エージェント（OpenCode）と 2 人の人間で進めます。
+このリポジトリは Unity 6.6 (URP / 3D) の巻き割りゲームです。
+開発は Windows 上で、AI エージェントと 2 人の人間で進めます。
 **AI は実装と検証を担当し、人間は仕様判断と最終確認を担当します。**
+
+進め方（ブランチ、Issue、PR）は [CONTRIBUTING.md](CONTRIBUTING.md)。遊びの最初の目標は [docs/milestone.md](docs/milestone.md)。
 
 ## 最初に確認すること
 
 1. Unity MCP のツール（`manage_scene`, `manage_gameobject`, `read_console` など）が使えるか確認する。
-2. 使えない場合は、勝手にファイル操作で回避せず、ユーザーに次を確認してもらう:
-   - WSL で `systemctl --user status unity-mcp` が running か
-   - Unity の `Window > MCP for Unity` が `Connected` か（`Start Server` は押さない）
+2. 使えない場合は、シーンや Prefab をファイルで直接直さず、ユーザーに次を確認してもらう。
+   - Unity でこのプロジェクトが開いている
+   - `Window > MCP for Unity` が `Connected` である
+   - サーバーは Unity の画面から起動する。`Start Server` のあと `Connect` を押す
+   - Transport は HTTP、Scope は Local、URL は `http://127.0.0.1:8080`
 3. Unity が Play Mode 中なら、作業前に `manage_editor` で stop する。
 
 ## 絶対ルール
@@ -18,19 +22,18 @@
 - **`.meta` を手で編集・削除しない。** アセットの移動・削除は `manage_asset` を使う。
 - **変更後は必ず `read_console` で Error 0 を確認する。** Warning も新規発生なら原因を調べる。
 - 破壊的な操作（シーン削除、大量アセット削除、パッケージ追加、ProjectSettings 変更）は**実行前にユーザーへ確認**する。
-- 1 回の作業は小さく。`動作確認 → コミット` を繰り返す。
+- 1 回の作業は小さく。動作確認してからコミットする。
 - 既存のユーザー作業（未コミットの変更）を勝手に削除・上書きしない。
+- **Enter Play Mode Options はオフのままにする。** Domain Reload も Scene Reload も切らない。
 
-## ゲーム仕様（初期マイルストーン）
+## ゲームの初期目標
 
-最小ループを先に完成させる:
+[docs/milestone.md](docs/milestone.md) のループが動くまで、演出・BGM・UI の作り込みはしない。
 
 1. 画面中央に丸太（Stump）が立っている
 2. クリック（または Space）で斧を振る
-3. 丸太に 3 回当たると「割れる」（2 つの破片 + スコア +1）
+3. 丸太に 3 回当たると割れる（2 つの破片 + スコア +1）
 4. 次の丸太が出現する
-
-演出・BGM・UI の作り込みは、このループが動いてから。
 
 ## コーディング規約
 
@@ -42,25 +45,27 @@
 - ロジックは MonoBehaviour から分離する（例: `ChopSession` は純粋 C#、`StumpView` が表示）。
 - 識別子・ファイル名は英語、コメントと Docs は日本語でよい。
 - 新しいファイルには必ず対応する `.meta` が生成される（Unity に任せる）。
+- 入力は Input System のみ。`Input.GetKey` / `Input.GetMouseButton` は使わない。操作は `Assets/InputSystem_Actions.inputactions` に足す。
 
 ## フォルダ構成
 
 ```
 Assets/
-  _WoodChop/            # ゲーム本体（Unity 標準アセットと分離）
+  _WoodChop/            # ゲーム本体（テンプレート由来の Settings と分ける）
     Scripts/            # Runtime コード
-    Editor/             # エディタ拡張
+    Editor/             # エディタ拡張（必要になってから作る）
     Prefabs/
-    Scenes/
+    Scenes/             # プレイするシーン。現在は Main のみ
     Materials/
     Audio/
     Art/
     Tests/
       EditMode/         # ロジックのテスト（必須）
       PlayMode/         # 必要な場合のみ
-  Settings/             # URP 設定（テンプレート由来）
-  Scenes/SampleScene.unity
+  Settings/             # URP 設定（テンプレート由来。描画に使っている）
 ```
+
+`Assets/Settings/SampleSceneProfile.asset` は名前がテンプレートのままだが、PC / Mobile の URP アセットが参照している。削除しない。
 
 ## MCP ツールの使い分け
 
@@ -79,25 +84,29 @@ Assets/
 `manage_tools` の `list_groups` で利用可能なグループを確認できる。
 テスト系ツールが見つからない場合は `testing` グループを activate する。
 
+人間が手元でテストするときは、Unity の `Window > General > Test Runner` で EditMode を実行する。
+
 ## 完了条件（Definition of Done）
 
 - Console: Error 0、新規 Warning 0
 - 変更したロジックに対応する EditMode テストがある / 通る
 - Play Mode で 1 回動作確認し、`read_console` で実行時エラーがない
 - 変更内容・確認手順を日本語で 3 行以内に要約
-- 必要なら `git add` / `git commit`（小さな単位で）
+- コミットと Pull Request は [CONTRIBUTING.md](CONTRIBUTING.md) に従う。コミットはユーザーが頼んだときだけ行う
 
 ## Git
 
-- ブランチ: `main` を直接壊さない。作業は `feat/...` または `fix/...`。
+- `main` では作業しない。ブランチは `feat/` `fix/` `test/` `docs/` `chore/`。
 - コミットメッセージ例: `feat: 丸太を3回で割れるようにする`
 - `Library/`, `Temp/`, `Logs/`, `UserSettings/` はコミットしない。
-- シーン/Prefab の競合は Unity SmartMerge を使う（`tools/setup-git-smartmerge.sh`）。
+- シーン/Prefab の競合は Unity SmartMerge を使う（`tools/setup-git-smartmerge.ps1`）。
 - 2 人で同じシーンを同時に編集しない。作業前に必ず pull。
 
 ## やらないこと
 
+- WSL 用のスクリプトや接続手順を足すこと
 - 外部アセットの無断インポート（ライセンス確認が必要）
-- パッケージの一括アップデート
+- パッケージの一括アップデート。未使用パッケージも、頼まれる前に外さない
 - ビルド設定・Player Settings の無断変更
 - `Library/` や `ProjectSettings/` の手動編集（MCP / Unity UI 経由で行う）
+- Enter Play Mode Options を有効にすること

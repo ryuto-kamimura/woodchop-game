@@ -2,11 +2,11 @@
 * text=auto
 
 *.cs text diff=csharp
-*.sh text eol=lf
 *.json text eol=lf
 *.md text eol=lf
+*.ps1 text eol=crlf
 
-# Unity serialized text assets: use SmartMerge (see tools/setup-git-smartmerge.sh)
+# Unity serialized text assets: use SmartMerge (see tools/setup-git-smartmerge.ps1)
 *.unity merge=unityyamlmerge eol=lf
 *.prefab merge=unityyamlmerge eol=lf
 *.asset merge=unityyamlmerge eol=lf
