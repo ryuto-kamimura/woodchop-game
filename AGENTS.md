@@ -28,12 +28,14 @@
 
 ## ゲームの初期目標
 
-[docs/milestone.md](docs/milestone.md) のループが動くまで、演出・BGM・UI の作り込みはしない。
+[docs/mvp.md](docs/mvp.md) の 1 周が動くまで、演出・BGM・UI の作り込みはしない。
+最初の縦切りは [docs/milestone.md](docs/milestone.md)。
 
-1. 画面中央に丸太（Stump）が立っている
-2. クリック（または Space）で斧を振る
-3. 丸太に 3 回当たると割れる（2 つの破片 + スコア +1）
-4. 次の丸太が出現する
+1. 島を一人称で歩く（WASD + マウス）
+2. 木を切るとログが増える（木の HP = 取れるログ）
+3. 満杯になったら売り場で換金する
+4. お金で強い道具を買い、能力を上げる
+5. 島の木をすべて切るとクリア
 
 ## コーディング規約
 
@@ -97,6 +99,7 @@ Assets/
 ## Git
 
 - `main` では作業しない。ブランチは `feat/` `fix/` `test/` `docs/` `chore/`。
+- `main` は保護されている。直接 push せず、必ず Pull Request 経由でマージする。
 - コミットメッセージ例: `feat: 丸太を3回で割れるようにする`
 - `Library/`, `Temp/`, `Logs/`, `UserSettings/` はコミットしない。
 - シーン/Prefab の競合は Unity SmartMerge を使う（`tools/setup-git-smartmerge.ps1`）。
