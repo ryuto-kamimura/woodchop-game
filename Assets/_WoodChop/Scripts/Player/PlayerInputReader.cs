@@ -24,6 +24,7 @@ namespace WoodChop
         public Vector2 Move => _move.ReadValue<Vector2>();
         public Vector2 Look => _look.ReadValue<Vector2>();
         public bool ChopPressed => _chop.WasPressedThisFrame();
+        public bool ChopHeld => _chop.IsPressed();
         public bool InteractPressed => _interact.WasPressedThisFrame();
         public bool ToggleShopPressed => _toggleShop.WasPressedThisFrame();
         public bool ClosePressed => _close.WasPressedThisFrame();
