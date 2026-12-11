@@ -1,4 +1,5 @@
-# Configure UnityYAMLMerge (SmartMerge) for this repository (Windows git).
+# UnityYAMLMerge (SmartMerge) を、このリポジトリの git に設定する。
+# 各 PC で一度だけ実行する。下の候補は Unity エディタのインストール場所で、プロジェクトの置き場所ではない。
 $ErrorActionPreference = "Stop"
 
 $projectDir = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path

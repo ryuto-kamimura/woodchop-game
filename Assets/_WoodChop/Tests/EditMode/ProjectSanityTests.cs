@@ -27,5 +27,14 @@ namespace WoodChop.Tests
 
             Assert.That(guids, Is.Not.Empty, "Assets 配下にシーンが 1 つもありません。");
         }
+
+        [Test]
+        public void EnterPlayModeOptions_StayAtEditorDefault()
+        {
+            Assert.That(
+                EditorSettings.enterPlayModeOptionsEnabled,
+                Is.False,
+                "Enter Play Mode Options は Unity の初期状態（オフ）のままにします。");
+        }
     }
 }
