@@ -12,6 +12,8 @@ namespace WoodChop
         [SerializeField] private PlayerInputReader input;
         [SerializeField] private float moveSpeed = 4f;
         [SerializeField] private float gravity = -20f;
+        [SerializeField] private float respawnY = -2f;
+        [SerializeField] private Vector3 respawnPosition = new Vector3(0f, 0.3f, -10.5f);
 
         private CharacterController _controller;
         private float _verticalVelocity;
@@ -47,6 +49,19 @@ namespace WoodChop
 
             Vector3 velocity = direction * moveSpeed + Vector3.up * _verticalVelocity;
             _controller.Move(velocity * Time.deltaTime);
+
+            if (transform.position.y < respawnY)
+            {
+                Respawn();
+            }
+        }
+
+        private void Respawn()
+        {
+            _verticalVelocity = 0f;
+            _controller.enabled = false;
+            transform.position = respawnPosition;
+            _controller.enabled = true;
         }
     }
 }
