@@ -81,16 +81,31 @@ curl http://127.0.0.1:8080/health   # ヘルスチェック
 
 ## Git / 2 人での共有
 
-初回のみ:
+リポジトリ: <https://github.com/ryuto-kamimura/woodchop-game>（Private）
+
+### 2 人目（Windows）の初回クローン
+
+1. GitHub でリポジトリの **コラボレーター招待** を承認しておく。
+2. `D:\unity` にクローンする（Unity のプロジェクトパスを `D:\unity\WoodChop` に揃えるため）。
+
+   ```powershell
+   cd D:\unity
+   git clone https://github.com/ryuto-kamimura/woodchop-game.git WoodChop
+   ```
+
+   > 別の場所に置いた場合は Unity Hub の「Add project from disk」でそのフォルダを追加してください。
+
+3. 以降は「2 人目（Windows 側）のセットアップ」の手順へ。
+
+### 毎日の流れ（2 人とも）
 
 ```bash
-cd /mnt/d/unity/WoodChop
-git init
-git add .
-git commit -m "chore: Unity + MCP 開発環境の初期構成"
-# GitHub に private リポジトリを作成してから
-git remote add origin git@github.com:<org>/WoodChop.git
-git push -u origin main
+cd /mnt/d/unity/WoodChop   # Windows は D:\unity\WoodChop
+git pull
+# 作業する
+git add <変更したファイル>
+git commit -m "feat: ..."
+git push
 ```
 
 - Unity のシーン/Prefab は **UnityYAMLMerge（SmartMerge）** でマージします。各 PC で 1 回だけ:
