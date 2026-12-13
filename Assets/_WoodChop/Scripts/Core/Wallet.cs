@@ -10,6 +10,9 @@ namespace WoodChop
 
         public event Action Changed;
 
+        /// <summary>実際に使った金額。クリア画面の「使った金額」に使う。</summary>
+        public event Action<int> Spent;
+
         public void Add(int amount)
         {
             if (amount <= 0)
@@ -34,6 +37,7 @@ namespace WoodChop
             }
 
             Money -= amount;
+            Spent?.Invoke(amount);
             Changed?.Invoke();
             return true;
         }

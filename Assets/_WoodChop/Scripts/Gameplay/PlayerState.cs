@@ -16,10 +16,12 @@ namespace WoodChop
         private Wallet _wallet;
         private LogInventory _inventory;
         private IslandProgress _progress;
+        private RunStats _stats;
 
         public Wallet Wallet => _wallet;
         public LogInventory Inventory => _inventory;
         public IslandProgress Progress => _progress;
+        public RunStats Stats => _stats;
 
         public int LogPrice => config != null ? config.LogPrice : fallbackLogPrice;
 
@@ -31,10 +33,21 @@ namespace WoodChop
             _wallet = new Wallet();
             _inventory = new LogInventory(capacity);
             _progress = new IslandProgress();
+            _stats = new RunStats();
 
             _wallet.Changed += RaiseChanged;
+            _wallet.Spent += OnSpent;
             _inventory.Changed += RaiseChanged;
             _progress.Changed += RaiseChanged;
+        }
+
+        /// <summary>クリアするまでタイムを進める。</summary>
+        private void Update()
+        {
+            if (_stats != null && _progress != null && !_progress.IsCleared)
+            {
+                _stats.Advance(Time.deltaTime);
+            }
         }
 
         private void OnDestroy()
@@ -45,6 +58,7 @@ namespace WoodChop
             }
 
             _wallet.Changed -= RaiseChanged;
+            _wallet.Spent -= OnSpent;
             _inventory.Changed -= RaiseChanged;
             _progress.Changed -= RaiseChanged;
         }
@@ -53,6 +67,23 @@ namespace WoodChop
         public int SellAll()
         {
             return Economy.SellAll(_wallet, _inventory, LogPrice);
+        }
+
+        /// <summary>木から実際に獲得したログを記録する。</summary>
+        public void AddLogs(int amount)
+        {
+            if (_stats != null)
+            {
+                _stats.AddLogs(amount);
+            }
+        }
+
+        private void OnSpent(int amount)
+        {
+            if (_stats != null)
+            {
+                _stats.AddSpent(amount);
+            }
         }
 
         private void RaiseChanged()
