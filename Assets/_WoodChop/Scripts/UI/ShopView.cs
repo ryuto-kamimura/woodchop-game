@@ -203,20 +203,8 @@ namespace WoodChop
                     + " / リーチ " + tool.Range.ToString("0.#") + "m";
                 Transform row = CreateRow(_toolPanel.transform, i, title, subtitle);
 
-                string label;
                 bool canBuy = !owned && affordable;
-                if (owned)
-                {
-                    label = "購入済み";
-                }
-                else if (affordable)
-                {
-                    label = "購入 $" + tool.Price;
-                }
-                else
-                {
-                    label = "お金不足";
-                }
+                string label = ShopMath.PurchaseLabel("購入", tool.Price, playerState.Wallet.Money, owned);
 
                 Button button = CreateButton(row, label, canBuy);
                 if (canBuy)
@@ -249,10 +237,10 @@ namespace WoodChop
                 bool affordable = playerState.Wallet.Money >= cost;
 
                 string title = ability.DisplayName + "  Lv." + level;
-                string subtitle = ability.Description + " / 次の強化 $" + cost;
+                string subtitle = ability.Description;
                 Transform row = CreateRow(_abilityPanel.transform, i, title, subtitle);
 
-                string label = affordable ? "強化 $" + cost : "お金不足";
+                string label = ShopMath.PurchaseLabel("強化", cost, playerState.Wallet.Money, false);
                 Button button = CreateButton(row, label, affordable);
                 if (affordable)
                 {
