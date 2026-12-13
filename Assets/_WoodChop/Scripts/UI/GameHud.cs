@@ -18,14 +18,23 @@ namespace WoodChop
     /// </summary>
     public sealed class GameHud : MonoBehaviour
     {
+        private const float StatsTopOffset = 32f;
+        private const float ProgressGap = 10f;
+
         [SerializeField] private PlayerState playerState;
         [SerializeField] private Text statsText;
         [SerializeField] private Text promptText;
+        [SerializeField] private RectTransform progressBar;
+        [SerializeField] private RectTransform progressFill;
+        [SerializeField] private float progressFillSeconds = 0.35f;
         [SerializeField] private float toastSeconds = 2f;
 
         private HudPrompt _prompt = HudPrompt.None;
         private string _toast;
         private float _toastUntil;
+        private float _targetFill;
+        private float _displayedFill;
+        private bool _barPlaced;
 
         private void Awake()
         {
@@ -55,6 +64,10 @@ namespace WoodChop
 
             RefreshStats();
             ApplyPrompt();
+
+            _displayedFill = _targetFill;
+            ApplyFill();
+            PlaceProgressBar();
         }
 
         private void OnDestroy()
@@ -72,6 +85,18 @@ namespace WoodChop
                 _toast = null;
                 ApplyPrompt();
             }
+
+            if (_displayedFill == _targetFill)
+            {
+                return;
+            }
+
+            float step = progressFillSeconds > 0f
+                ? Time.unscaledDeltaTime / progressFillSeconds
+                : 1f;
+
+            _displayedFill = Mathf.MoveTowards(_displayedFill, _targetFill, step);
+            ApplyFill();
         }
 
         public void SetPrompt(HudPrompt prompt)
@@ -109,7 +134,40 @@ namespace WoodChop
 
             statsText.text = "お金 $" + wallet.Money
                 + "\nログ " + inventory.Logs + " / " + inventory.Capacity
-                + "\n残りの木 " + progress.Remaining + " / " + progress.Total;
+                + "\n残りの木 " + progress.Remaining + " / " + progress.Total
+                + "\n伐採 " + (progress.Total - progress.Remaining) + " / " + progress.Total
+                + "（" + HudMath.FelledPercent(progress.Total, progress.Remaining) + "%）";
+
+            _targetFill = HudMath.FelledRatio(progress.Total, progress.Remaining);
+        }
+
+        /// <summary>バーを伸ばす。木を倒したときだけ目標値が変わる。</summary>
+        private void ApplyFill()
+        {
+            if (progressFill == null)
+            {
+                return;
+            }
+
+            Vector3 scale = progressFill.localScale;
+            scale.x = _displayedFill;
+            progressFill.localScale = scale;
+        }
+
+        /// <summary>「伐採」の行のすぐ下にバーを置く。フォントによって高さが変わるため実測する。</summary>
+        private void PlaceProgressBar()
+        {
+            if (_barPlaced || progressBar == null || statsText == null)
+            {
+                return;
+            }
+
+            _barPlaced = true;
+            Canvas.ForceUpdateCanvases();
+
+            progressBar.anchoredPosition = new Vector2(
+                progressBar.anchoredPosition.x,
+                -StatsTopOffset - statsText.preferredHeight - ProgressGap);
         }
 
         private void ApplyPrompt()
