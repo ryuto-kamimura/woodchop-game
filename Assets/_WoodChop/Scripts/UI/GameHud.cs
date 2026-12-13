@@ -29,9 +29,7 @@ namespace WoodChop
 
         private void Awake()
         {
-            Font font = Font.CreateDynamicFontFromOSFont(
-                new[] { "Yu Gothic UI", "Meiryo", "MS Gothic", "Arial" },
-                24);
+            Font font = HudFont.Get();
             if (font == null)
             {
                 return;

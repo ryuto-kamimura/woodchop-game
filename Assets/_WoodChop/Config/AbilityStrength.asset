@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb4fd49c7b890f542ab5fd667f703c2f, type: 3}
+  m_Name: AbilityStrength
+  m_EditorClassIdentifier: WoodChop::WoodChop.AbilityDefinition
+  kind: 0
+  displayName: "\u8155\u529B"
+  description: "\u632F\u308A\u9593\u9694 \xD70.95 / Lv\uFF08\u4E0B\u9650 0.2 \u79D2\uFF09"
+  basePrice: 50
+  priceGrowth: 1.6
+  perLevelValue: 0.95

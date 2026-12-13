@@ -651,6 +651,8 @@ GameObject:
   - component: {fileID: 653079518}
   - component: {fileID: 653079523}
   - component: {fileID: 653079524}
+  - component: {fileID: 653079526}
+  - component: {fileID: 653079525}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -690,6 +692,8 @@ MonoBehaviour:
   input: {fileID: 653079520}
   moveSpeed: 4
   gravity: -20
+  respawnY: -2
+  respawnPosition: {x: 0, y: 0.3, z: -10.5}
 --- !u!114 &653079520
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -781,6 +785,41 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &653079525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 653079517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cb4bedf2ff2fcb44890ffc91287ff98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WoodChop::WoodChop.ShopView
+  input: {fileID: 653079520}
+  playerState: {fileID: 653079523}
+  playerLook: {fileID: 653079518}
+  playerMotor: {fileID: 653079519}
+  chopController: {fileID: 653079524}
+  progression: {fileID: 653079526}
+  hud: {fileID: 1351622237}
+--- !u!114 &653079526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 653079517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d274e49dd9dcfe479a154c8323f204c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WoodChop::WoodChop.PlayerProgression
+  playerState: {fileID: 653079523}
+  catalog: {fileID: 11400000, guid: 66eb2ba97e22af541aac745dae458257, type: 2}
+  motor: {fileID: 653079519}
+  chopController: {fileID: 653079524}
 --- !u!1 &1141356504
 GameObject:
   m_ObjectHideFlags: 0
