@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb4fd49c7b890f542ab5fd667f703c2f, type: 3}
+  m_Name: AbilitySpeed
+  m_EditorClassIdentifier: WoodChop::WoodChop.AbilityDefinition
+  kind: 1
+  displayName: "\u811A\u529B"
+  description: "\u79FB\u52D5\u901F\u5EA6 +0.3 m/s / Lv"
+  basePrice: 60
+  priceGrowth: 1.6
+  perLevelValue: 0.3

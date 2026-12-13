@@ -18,8 +18,25 @@ namespace WoodChop
         [SerializeField] private LayerMask hitMask = ~0;
 
         private float _nextChopTime;
+        private float _swingIntervalMultiplier = 1f;
         private Collider _lastHitCollider;
         private TreeTarget _lastHitTarget;
+
+        /// <summary>腕力の強化で振り間隔に掛ける倍率。1 未満で速くなる。</summary>
+        public float SwingIntervalMultiplier
+        {
+            get => _swingIntervalMultiplier;
+            set => _swingIntervalMultiplier = Mathf.Clamp(value, 0.05f, 1f);
+        }
+
+        /// <summary>ショップで買った道具に持ち替える。</summary>
+        public void EquipTool(ToolDefinition definition)
+        {
+            if (definition != null)
+            {
+                tool = definition;
+            }
+        }
 
         private void Awake()
         {
@@ -89,7 +106,7 @@ namespace WoodChop
                 return;
             }
 
-            _nextChopTime = Time.time + tool.Interval;
+            _nextChopTime = Time.time + AbilityMath.SwingInterval(tool.Interval, _swingIntervalMultiplier);
             int gained = target.Chop(amount);
             if (gained > 0)
             {
