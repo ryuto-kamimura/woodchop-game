@@ -15,6 +15,6 @@ MonoBehaviour:
   kind: 1
   displayName: "\u811A\u529B"
   description: "\u79FB\u52D5\u901F\u5EA6 +0.3 m/s / Lv"
-  basePrice: 60
-  priceGrowth: 1.6
+  basePrice: 70
+  priceGrowth: 1.7
   perLevelValue: 0.3

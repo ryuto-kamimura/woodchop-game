@@ -15,6 +15,6 @@ MonoBehaviour:
   kind: 0
   displayName: "\u8155\u529B"
   description: "\u632F\u308A\u9593\u9694 \xD70.95 / Lv\uFF08\u4E0B\u9650 0.2 \u79D2\uFF09"
-  basePrice: 50
-  priceGrowth: 1.6
+  basePrice: 60
+  priceGrowth: 1.7
   perLevelValue: 0.95

@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b2373121a362948a771508799a9a69, type: 3}
   m_Name: EconomyConfig
   m_EditorClassIdentifier: WoodChop::WoodChop.EconomyConfig
-  logPrice: 2
+  logPrice: 1
   initialCapacity: 20
