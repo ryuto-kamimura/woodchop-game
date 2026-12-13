@@ -111,6 +111,7 @@ namespace WoodChop
             if (gained > 0)
             {
                 playerState.Inventory.Add(gained);
+                playerState.AddLogs(gained);
             }
         }
 

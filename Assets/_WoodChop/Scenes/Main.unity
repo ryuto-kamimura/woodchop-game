@@ -653,6 +653,7 @@ GameObject:
   - component: {fileID: 653079524}
   - component: {fileID: 653079526}
   - component: {fileID: 653079525}
+  - component: {fileID: 653079527}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -714,7 +715,7 @@ CharacterController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 653079517}
-  m_Material: {fileID: 1561175417}
+  m_Material: {fileID: 1783798241}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -820,6 +821,24 @@ MonoBehaviour:
   catalog: {fileID: 11400000, guid: 66eb2ba97e22af541aac745dae458257, type: 2}
   motor: {fileID: 653079519}
   chopController: {fileID: 653079524}
+--- !u!114 &653079527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 653079517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1abbcea13e88f044909bf3a52d7f56e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WoodChop::WoodChop.ClearView
+  playerState: {fileID: 653079523}
+  playerLook: {fileID: 653079518}
+  playerMotor: {fileID: 653079519}
+  chopController: {fileID: 653079524}
+  shopView: {fileID: 653079525}
+  hud: {fileID: 1351622237}
 --- !u!1 &1141356504
 GameObject:
   m_ObjectHideFlags: 0
@@ -1241,19 +1260,6 @@ MonoBehaviour:
   smallHeight: 2.2
   mediumHeight: 3.2
   largeHeight: 4.4
---- !u!134 &1561175417
-PhysicsMaterial:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 2
-  m_DynamicFriction: 0.6
-  m_StaticFriction: 0.6
-  m_Bounciness: 0
-  m_FrictionCombine: 0
-  m_BounceCombine: 0
 --- !u!1 &1583368986
 GameObject:
   m_ObjectHideFlags: 0
@@ -1366,6 +1372,19 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1583368986}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!134 &1783798241
+PhysicsMaterial:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ' (Instance)'
+  serializedVersion: 2
+  m_DynamicFriction: 0.6
+  m_StaticFriction: 0.6
+  m_Bounciness: 0
+  m_FrictionCombine: 0
+  m_BounceCombine: 0
 --- !u!1 &1956307323
 GameObject:
   m_ObjectHideFlags: 0
