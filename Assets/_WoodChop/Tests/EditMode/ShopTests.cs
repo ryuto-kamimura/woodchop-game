@@ -55,6 +55,43 @@ namespace WoodChop.Tests
         {
             Assert.AreEqual(256, ShopMath.Cost(100, 1.6f, 2));
         }
+
+        [Test]
+        public void PurchaseLabel_WithoutMoney_ShowsRequiredPrice()
+        {
+            Assert.AreEqual("必要 $100", ShopMath.PurchaseLabel("購入", 100, 40, false));
+        }
+
+        [Test]
+        public void PurchaseLabel_WithExactMoney_ShowsBuy()
+        {
+            Assert.AreEqual("購入 $100", ShopMath.PurchaseLabel("購入", 100, 100, false));
+        }
+
+        [Test]
+        public void PurchaseLabel_WithEnoughMoney_ShowsBuy()
+        {
+            Assert.AreEqual("購入 $100", ShopMath.PurchaseLabel("購入", 100, 150, false));
+        }
+
+        [Test]
+        public void PurchaseLabel_Owned_ShowsOwned()
+        {
+            Assert.AreEqual("購入済み", ShopMath.PurchaseLabel("購入", 100, 150, true));
+        }
+
+        [Test]
+        public void PurchaseLabel_OwnedWithoutMoney_StillShowsOwned()
+        {
+            Assert.AreEqual("購入済み", ShopMath.PurchaseLabel("購入", 100, 0, true));
+        }
+
+        [Test]
+        public void PurchaseLabel_AbilityUsesUpgradeVerb()
+        {
+            Assert.AreEqual("強化 $70", ShopMath.PurchaseLabel("強化", 70, 100, false));
+            Assert.AreEqual("必要 $70", ShopMath.PurchaseLabel("強化", 70, 0, false));
+        }
     }
 
     public sealed class ToolLoadoutTests
