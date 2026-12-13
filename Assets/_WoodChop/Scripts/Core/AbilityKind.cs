@@ -6,5 +6,6 @@ namespace WoodChop
         SwingSpeed = 0,
         MoveSpeed = 1,
         Capacity = 2,
+        LogValue = 3,
     }
 }

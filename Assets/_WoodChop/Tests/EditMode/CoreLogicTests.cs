@@ -181,6 +181,19 @@ namespace WoodChop.Tests
             Assert.AreEqual(0, earned);
             Assert.AreEqual(0, wallet.Money);
         }
+
+        [Test]
+        public void SellAll_WithPriceOne_EarnsOnePerLog()
+        {
+            Wallet wallet = new Wallet();
+            LogInventory inventory = new LogInventory(20);
+            inventory.Add(10);
+
+            int earned = Economy.SellAll(wallet, inventory, 1);
+
+            Assert.AreEqual(10, earned);
+            Assert.AreEqual(10, wallet.Money);
+        }
     }
 
     public sealed class ChopMathTests

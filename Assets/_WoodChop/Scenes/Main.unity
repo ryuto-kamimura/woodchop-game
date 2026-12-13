@@ -763,7 +763,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: WoodChop::WoodChop.PlayerState
   config: {fileID: 11400000, guid: 2d116bce29c4b5e4cb095a7c1c2f8029, type: 2}
   fallbackCapacity: 20
-  fallbackLogPrice: 2
+  fallbackLogPrice: 1
 --- !u!114 &653079524
 MonoBehaviour:
   m_ObjectHideFlags: 0

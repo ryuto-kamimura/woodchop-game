@@ -253,6 +253,24 @@ namespace WoodChop.Tests
 
             Assert.AreEqual(10, levels.CapacityBonus(10));
         }
+
+        [Test]
+        public void LogPriceBonus_AddsPerLevel()
+        {
+            AbilityLevels levels = new AbilityLevels();
+            levels.LevelUp(AbilityKind.LogValue);
+            levels.LevelUp(AbilityKind.LogValue);
+
+            Assert.AreEqual(2, levels.LogPriceBonus(1));
+        }
+
+        [Test]
+        public void LogPriceBonus_WithNoLevels_IsZero()
+        {
+            AbilityLevels levels = new AbilityLevels();
+
+            Assert.AreEqual(0, levels.LogPriceBonus(1));
+        }
     }
 
     public sealed class AbilityMathTests

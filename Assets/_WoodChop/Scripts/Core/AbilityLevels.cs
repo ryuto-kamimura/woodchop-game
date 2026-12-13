@@ -8,7 +8,7 @@ namespace WoodChop
     /// </summary>
     public sealed class AbilityLevels
     {
-        private const int AbilityCount = 3;
+        private const int AbilityCount = 4;
 
         private readonly int[] _levels = new int[AbilityCount];
 
@@ -38,6 +38,12 @@ namespace WoodChop
         public int CapacityBonus(int perLevel)
         {
             return perLevel * GetLevel(AbilityKind.Capacity);
+        }
+
+        /// <summary>目利き: ログ単価の加算値。</summary>
+        public int LogPriceBonus(int perLevel)
+        {
+            return perLevel * GetLevel(AbilityKind.LogValue);
         }
     }
 }

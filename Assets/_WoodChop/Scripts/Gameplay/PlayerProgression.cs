@@ -114,6 +114,15 @@ namespace WoodChop
                     : 0;
                 playerState.Inventory.SetCapacity(_baseCapacity + bonus);
             }
+
+            AbilityDefinition logValue = FindAbility(AbilityKind.LogValue);
+            if (playerState != null)
+            {
+                int bonus = logValue != null
+                    ? _abilities.LogPriceBonus(Mathf.RoundToInt(logValue.PerLevelValue))
+                    : 0;
+                playerState.SetLogPriceBonus(bonus);
+            }
         }
 
         private AbilityDefinition FindAbility(AbilityKind kind)
