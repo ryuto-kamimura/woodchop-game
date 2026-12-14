@@ -49,6 +49,12 @@ OpenCode を使うときは、プロジェクトのフォルダで起動しま�
 
 Unity の `Window > General > Test Runner` を開き、**EditMode** で Run します。
 
+エディタを閉じているときは、PowerShell で次を実行します。完了まで数分かかることがあります。
+
+```powershell
+.\tools\run-tests.ps1
+```
+
 ## 困ったとき
 
 ### MCP が Connected にならない

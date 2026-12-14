@@ -9,11 +9,13 @@
 ## 最初に確認すること
 
 1. Unity MCP のツール（`manage_scene`, `manage_gameobject`, `read_console` など）が使えるか確認する。
-2. 使えない場合は、シーンや Prefab をファイルで直接直さず、ユーザーに次を確認してもらう。
-   - Unity でこのプロジェクトが開いている
-   - `Window > MCP for Unity` が `Connected` である
-   - サーバーは Unity の画面から起動する。`Start Server` のあと `Connect` を押す
-   - Transport は HTTP、Scope は Local、URL は `http://127.0.0.1:8080`
+2. 使えないときは、作業の種類で分ける。
+   - C# のロジックと EditMode テスト: エディタを閉じたまま `tools/run-tests.ps1` を実行する。
+   - シーン、Prefab、Material、Play Mode: ファイルを直接直さず、ユーザーに次を確認してもらう。
+     - Unity でこのプロジェクトが開いている
+     - `Window > MCP for Unity` が `Connected` である
+     - サーバーは Unity の画面から起動する。`Start Server` のあと `Connect` を押す
+     - Transport は HTTP、Scope は Local、URL は `http://127.0.0.1:8080`
 3. Unity が Play Mode 中なら、作業前に `manage_editor` で stop する。
 
 ## 絶対ルール
@@ -88,11 +90,19 @@ Assets/
 
 人間が手元でテストするときは、Unity の `Window > General > Test Runner` で EditMode を実行する。
 
+エディタを閉じているときは、次で EditMode テストを実行する。C# のコンパイルエラーもここで分かる。シーン、Prefab、Material、Play Mode の確認は、エディタを開いて MCP で行う。
+
+```powershell
+.\tools\run-tests.ps1
+```
+
+Unity がこのプロジェクトを開いているときは、スクリプトは起動を中止する。そのときは Test Runner か MCP のテストツールで実行する。完了まで数分かかることがある。
+
 ## 完了条件（Definition of Done）
 
 - Console: Error 0、新規 Warning 0
-- 変更したロジックに対応する EditMode テストがある / 通る
-- Play Mode で 1 回動作確認し、`read_console` で実行時エラーがない
+- 変更したロジックに対応する EditMode テストがある / 通る。エディタを閉じているときは `tools/run-tests.ps1` で確認する
+- Play Mode で 1 回動作確認し、`read_console` で実行時エラーがない。この確認はエディタを開いて行う
 - 変更内容・確認手順を日本語で 3 行以内に要約
 - コミットと Pull Request は [CONTRIBUTING.md](CONTRIBUTING.md) に従う。コミットはユーザーが頼んだときだけ行う
 
