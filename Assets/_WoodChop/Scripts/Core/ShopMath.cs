@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace WoodChop
 {
-    /// <summary>ショップの価格計算。仕様は docs/mvp.md「7. 能力」。</summary>
+    /// <summary>ショップの価格計算。仕様は docs/game.md の「能力」。</summary>
     public static class ShopMath
     {
         /// <summary>初期コスト × 成長率^レベル。</summary>
