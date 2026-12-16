@@ -71,6 +71,8 @@ Assets/
 
 `Assets/Settings/SampleSceneProfile.asset` は名前がテンプレートのままだが、PC / Mobile の URP アセットが参照している。削除しない。
 
+`ArtSource/` はリポジトリ直下に置く。`.blend` はここだけ。書き出した FBX は `Assets/_WoodChop/Art/Models/` に置く。手順は [docs/art.md](docs/art.md)。
+
 ## MCP ツールの使い分け
 
 | 目的 | ツール |
