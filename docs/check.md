@@ -33,4 +33,4 @@
 ## 6. 計算テスト
 
 - 操作: エディタを開いているときは `Window > General > Test Runner` の EditMode。閉じているときは `tools/run-tests.ps1`。
-- 成功: 失敗が 0。Unity がこのプロジェクトを開いているときは、スクリプトは起動を中止する。そのときは Test Runner を使う。
+- 成功: 失敗が 0。Unity がこのプロジェクトを開いているときは、スクリプトは起動を中止する。そのときは Test Runner を使う。文書を変えたときは `tools/check-docs.ps1` も失敗 0。
