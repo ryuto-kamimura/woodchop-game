@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace WoodChop
 {
     /// <summary>木の HP は、その木から取れるログ量そのもの。</summary>
@@ -11,7 +9,7 @@ namespace WoodChop
 
         public TreeState(int maxLogs)
         {
-            MaxLogs = Mathf.Max(1, maxLogs);
+            MaxLogs = FloatMath.Max(1, maxLogs);
             RemainingLogs = MaxLogs;
         }
 
@@ -23,7 +21,7 @@ namespace WoodChop
                 return 0;
             }
 
-            int gained = Mathf.Min(damage, RemainingLogs);
+            int gained = FloatMath.Min(damage, RemainingLogs);
             RemainingLogs -= gained;
             return gained;
         }

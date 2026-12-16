@@ -22,8 +22,20 @@ Assets/_WoodChop/
 
 `Assets/Settings/SampleSceneProfile.asset` は名前がテンプレートのままだが、描画設定が参照している。削除しない。
 
-今はスクリプトを `WoodChop` という 1 つのアセンブリにまとめている。テスト用は `WoodChop.Tests.EditMode`。
 計算クラスは `MonoBehaviour` にしない。理由は [decisions/0003-logic-and-view.md](decisions/0003-logic-and-view.md)。
+
+## アセンブリ
+
+参照は下へだけ向ける。循環するとコンパイルできない。
+
+| アセンブリ | 中身 | 参照してよいもの |
+| --- | --- | --- |
+| `WoodChop.Core` | `Scripts/Core` の計算 | なし。Unity も参照しない |
+| `WoodChop.Config` | 数値アセット、`ShopLogic`、`ToolLoadout` | `WoodChop.Core` |
+| `WoodChop` | 画面と操作 | Core、Config、Input System、UI |
+| `WoodChop.Tests.EditMode` | テスト | 上の 3 つ。プレイヤー向けビルドには入らない |
+
+`ShopLogic` と `ToolLoadout` は道具のアセット型を使うので Config に置く。Core に置くと、数値アセットと計算が互いに参照し合う。
 
 ## 計算（Scripts/Core）
 
@@ -31,7 +43,6 @@ Assets/_WoodChop/
 | --- | --- |
 | `Wallet` | 所持金。加算、消費、不足の判定 |
 | `LogInventory` | 所持ログ、運搬量、空き、獲得、全消し |
-| `ToolLoadout` | 持っている道具と、装備中の道具 |
 | `AbilityKind` | 能力の種類 |
 | `AbilityLevels` | 能力レベルと、レベルから効果値を求める |
 | `AbilityMath` | 振り間隔の下限 |
@@ -40,7 +51,6 @@ Assets/_WoodChop/
 | `RunStats` | 経過時間、獲得ログ、使った金額 |
 | `ChopMath` | 1 ヒットで取れるログ量 |
 | `ShopMath` | 能力の価格と、購入ボタンの文言 |
-| `ShopLogic` | 道具と能力の購入。足りなければ何も変えない |
 | `Economy` | ログをすべて売る |
 | `HudMath` | 伐採率 |
 | `ClearMath` | クリア画面のタイム表示 |
@@ -55,6 +65,8 @@ Assets/_WoodChop/
 | `AbilityDefinition` | 能力の名前、初期コスト、成長率、レベルごとの効果 |
 | `EconomyConfig` | ログ単価と、初期の運搬量 |
 | `ShopCatalog` | ショップに並べる道具と能力。初期装備もここ |
+| `ShopLogic` | 道具と能力の購入。足りなければ何も変えない |
+| `ToolLoadout` | 持っている道具と、装備中の道具 |
 
 アセットファイルは `Assets/_WoodChop/Config/`。
 

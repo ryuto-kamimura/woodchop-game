@@ -3,7 +3,9 @@
   "rootNamespace": "WoodChop",
   "references": [
     "Unity.InputSystem",
-    "UnityEngine.UI"
+    "UnityEngine.UI",
+    "WoodChop.Core",
+    "WoodChop.Config"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
