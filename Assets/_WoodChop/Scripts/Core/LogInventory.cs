@@ -1,5 +1,4 @@
 using System;
-using UnityEngine;
 
 namespace WoodChop
 {
@@ -15,7 +14,7 @@ namespace WoodChop
 
         public LogInventory(int capacity)
         {
-            Capacity = Mathf.Max(0, capacity);
+            Capacity = FloatMath.Max(0, capacity);
         }
 
         /// <summary>空きの分だけ追加し、実際に追加できた量を返す。</summary>
@@ -26,7 +25,7 @@ namespace WoodChop
                 return 0;
             }
 
-            int added = Mathf.Min(amount, FreeSpace);
+            int added = FloatMath.Min(amount, FreeSpace);
             if (added <= 0)
             {
                 return 0;
@@ -54,7 +53,7 @@ namespace WoodChop
         /// <summary>運搬量の強化で使う。</summary>
         public void SetCapacity(int capacity)
         {
-            Capacity = Mathf.Max(0, capacity);
+            Capacity = FloatMath.Max(0, capacity);
             if (Logs > Capacity)
             {
                 Logs = Capacity;

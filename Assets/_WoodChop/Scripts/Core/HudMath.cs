@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace WoodChop
 {
     /// <summary>HUD の伐採率の計算。純粋 C# なので EditMode でテストする。</summary>
@@ -13,7 +11,7 @@ namespace WoodChop
                 return 0f;
             }
 
-            int felled = Mathf.Clamp(total - remaining, 0, total);
+            int felled = FloatMath.Clamp(total - remaining, 0, total);
             return (float)felled / total;
         }
 
@@ -25,7 +23,7 @@ namespace WoodChop
                 return 0;
             }
 
-            int felled = Mathf.Clamp(total - remaining, 0, total);
+            int felled = FloatMath.Clamp(total - remaining, 0, total);
             return felled * 100 / total;
         }
     }

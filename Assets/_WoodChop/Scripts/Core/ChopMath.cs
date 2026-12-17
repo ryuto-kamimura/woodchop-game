@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace WoodChop
 {
     /// <summary>
@@ -15,7 +13,7 @@ namespace WoodChop
                 return 0;
             }
 
-            return Mathf.Min(damage, Mathf.Min(remainingLogs, freeSpace));
+            return FloatMath.Min(damage, FloatMath.Min(remainingLogs, freeSpace));
         }
     }
 }

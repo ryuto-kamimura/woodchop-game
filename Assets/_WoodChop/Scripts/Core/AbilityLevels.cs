@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace WoodChop
 {
     /// <summary>
@@ -25,7 +23,7 @@ namespace WoodChop
         /// <summary>腕力: 振り間隔の倍率。Lv ごとに perLevel を掛ける。</summary>
         public float SwingMultiplier(float perLevel)
         {
-            return Mathf.Pow(perLevel, GetLevel(AbilityKind.SwingSpeed));
+            return FloatMath.Pow(perLevel, GetLevel(AbilityKind.SwingSpeed));
         }
 
         /// <summary>脚力: 移動速度の加算値。</summary>

@@ -13,4 +13,4 @@
 
 ## 影響
 
-計算は `Scripts/Core/`。テストは `Tests/EditMode/`。新しい計算を足したら、同じ Pull Request でテストを足す。
+Unity を参照しない計算は `Scripts/Core/`。アセット型を受け取る購入処理は `Scripts/Config/`。テストは `Tests/EditMode/`。新しい計算を足したら、同じ Pull Request でテストを足す。

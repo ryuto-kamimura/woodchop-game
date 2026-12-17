@@ -74,6 +74,7 @@ Unity がこのプロジェクトを開いているときは起動を中止す�
 - `Update` の中で `GetComponent`、LINQ、文字列連結をしない。
 - 新しい数値は [docs/game.md](docs/game.md) と数値アセットに置く。C# へ直書きしない。
 - 計算を変えたら EditMode テストを同じ変更に含める。
+- `Scripts/Core` は Unity を参照しない。`WoodChop.Core` のアセンブリ定義が、参照した時点でコンパイルエラーにする。道具のアセットを受け取る処理は `Scripts/Config` に置く。
 - 入力は Input System のみ。操作は `Assets/InputSystem_Actions.inputactions` に足す。
 - 識別子とファイル名は英語。コメントと文書は日本語。
 - 新しいファイルの `.meta` は Unity に作らせる。

@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace WoodChop
 {
     /// <summary>1 回のプレイの記録。クリア画面に出すタイム・獲得ログ・使った金額。</summary>

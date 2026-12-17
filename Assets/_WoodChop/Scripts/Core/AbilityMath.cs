@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace WoodChop
 {
     /// <summary>能力の効果値を求める。</summary>
@@ -10,7 +8,7 @@ namespace WoodChop
 
         public static float SwingInterval(float baseInterval, float multiplier)
         {
-            return Mathf.Max(MinSwingInterval, baseInterval * multiplier);
+            return FloatMath.Max(MinSwingInterval, baseInterval * multiplier);
         }
     }
 }
