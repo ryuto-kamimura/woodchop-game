@@ -25,6 +25,14 @@ Unity 6.6（URP / 3D）の巻き割りゲーム。Windows で、AI が実装し�
 
 Unity がこのプロジェクトを開いているときは起動を中止する。そのときは Test Runner か、下の MCP を使う。完了まで数分かかることがある。
 
+文書の相対リンクと、`docs/check.md` の確認番号:
+
+```powershell
+.\tools\check-docs.ps1
+```
+
+文書を変えた Pull Request では、こちらも実行する。GitHub Actions の Docs が同じ検査をする。
+
 ## 着手前
 
 1. Unity MCP（`manage_scene`、`manage_gameobject`、`read_console` など）が使えるか確認する。

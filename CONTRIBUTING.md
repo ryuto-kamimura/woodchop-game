@@ -77,7 +77,7 @@ GitHub の **New issue** でテンプレートを選びます。
 2. Issue を作り、ブランチを切る。
 3. Unity Hub でこのフォルダを開く。
 4. 作業する。ロジックを変えたら EditMode テストを足す。
-5. EditMode テストを実行する。エディタを開いているときは `Window > General > Test Runner`、閉じているときは `.\tools\run-tests.ps1`。
+5. EditMode テストを実行する。エディタを開いているときは `Window > General > Test Runner`、閉じているときは `.\tools\run-tests.ps1`。文書を変えたときは `.\tools\check-docs.ps1` も実行する。
 6. Play Mode で触り、Console に新しい Error がないことを確認する。
 7. push して Pull Request を作る。
 
