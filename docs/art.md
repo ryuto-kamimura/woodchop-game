@@ -62,14 +62,34 @@ git lfs unlock ArtSource/<部品名>.blend
 
 ## 作り方
 
-1. Blender で形を作る。原点は、地面に置く物は底面の中心、手に持つ物は握る位置にする。
+1. `ArtSource/_Template.blend` をコピーして `ArtSource/<部品名>.blend` を作り、編集前に `git lfs lock` する（「2 人で並行して作る」）。Blender で形を作り、部品のメッシュを `Export` コレクションに入れる。原点は、地面に置く物は底面の中心、手に持つ物は握る位置にする。
 2. 模様は Blender のマテリアルで作り、UV を展開して画像に焼き付ける（色と Normal）。焼き付けの元マテリアルは Fake User を付けて `.blend` に残す。
 3. Unity 用に、焼き付けた画像だけを使うマテリアルに差し替えて `.blend` を保存する。
-4. `blender_bridge` の `import_model` で FBX として取り込む（`format: fbx`、`target_size: 0`）。保存先が `Assets/Generated/Imported/` になるので、`Assets/_WoodChop/Art/<部品名>/` へ移す。
-5. Unity で URP Lit のマテリアルを作る。
+4. `tools/blender/export_fbx.py` で `Temp/BlenderExport/<部品名>.fbx` に書き出す（下の「書き出し設定」）。
+   - Blender の Python（MCP の `run_python`）から: `runpy.run_path` で `--part <部品名>` を渡して実行する。
+   - コマンドラインから: `blender -b ArtSource/<部品名>.blend --python tools/blender/export_fbx.py -- --part <部品名>`
+5. Unity へは `import_model_file` で取り込む。`source_path` に書き出した FBX、`name` に部品名、`output_folder` に `Assets/_WoodChop/Art/<部品名>`、`target_size: 0`（自動で大きさを変えない）を指定する。
+6. Unity で URP Lit のマテリアルを作る。
    - `_BaseMap` に色、`_BumpMap` に Normal を入れる。Normal の画像は Texture Type を Normal map にする。
    - URP Lit にはツヤ（Roughness）の画像の枠がないので、`_Smoothness` を数値で入れる。
-6. `compare_screenshot` と Game View で見比べる。Play Mode で Console の Error 0 を確認する。
+7. `compare_screenshot` と Game View で見比べる。Play Mode で Console の Error 0 を確認する。
+
+## 書き出し設定
+
+書き出し設定は `tools/blender/export_fbx.py` に固定してある。手で Blender の書き出し画面から書き出さない。出力先は `Temp/BlenderExport/<部品名>.fbx`（リポジトリには入れない一時ファイル）。
+
+| 項目 | 値 | 理由 |
+| --- | --- | --- |
+| 対象 | `Export` コレクションの MESH だけ | Reference の 1.8m 人型・ライト・カメラを入れない |
+| 向き | Forward `-Z`、Up `Y` | Unity の Y 上に合わせる |
+| 単位 | Apply Unit Scale オン、Scale `FBX_SCALE_NONE`、Global Scale 1.0 | 1 単位 = 1m を保つ |
+| Apply Transform | オン | 軸の変換をメッシュに焼き込み、Unity で回転させない |
+| モディファイア | 適用する | 見た目どおりの形を書き出す |
+| スムージング | `OFF` | 法線はそのまま書き出す |
+| テクスチャ | 埋め込まない（`STRIP`） | PNG は `Assets/` に別で置く |
+| アニメーション | 書き出さない | 今の部品は動かない |
+
+テンプレートより前に作った `ArtSource/Log.blend` には `Export` コレクションがないので、`--objects Log` のように書き出すメッシュを指定する。
 
 ## 注意
 
@@ -79,6 +99,17 @@ git lfs unlock ArtSource/<部品名>.blend
 - `Main` の島は円柱で、上面は Y=0。
 
 ## 部品
+
+### テンプレート（`_Template.blend`）
+
+| 項目 | 値 |
+| --- | --- |
+| 単位 | Metric、1 単位 = 1m、長さは Meters |
+| コレクション | `Export`（書き出す部品のメッシュを入れる）、`Reference`（書き出さない目安） |
+| Reference の中身 | `HumanRef_180cm`（1.8m の人型）、`Ref_Ground_6m`（地面）、`Ref_Sun`、`Ref_Camera` |
+| ファイル | `ArtSource/_Template.blend` |
+
+コピーして `ArtSource/<部品名>.blend` を作ってから使う。
 
 ### 丸太（`Log`）
 
