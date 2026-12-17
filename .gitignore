@@ -68,3 +68,7 @@ Logs.meta
 Assets/Screenshots/*
 !Assets/Screenshots/starter-scene.png
 !Assets/Screenshots/starter-scene.png.meta
+
+# Blender の自動バックアップ（Log.blend1 など）
+*.blend[0-9]
+*.blend[0-9][0-9]

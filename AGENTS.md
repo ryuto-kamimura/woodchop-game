@@ -62,12 +62,15 @@ Assets/
     Scenes/             # プレイするシーン。現在は Main のみ
     Materials/
     Audio/
-    Art/
+    Art/                # 書き出した 3D モデルとテクスチャ。部品ごとにフォルダを分ける
     Tests/
       EditMode/         # ロジックのテスト（必須）
       PlayMode/         # 必要な場合のみ
   Settings/             # URP 設定（テンプレート由来。描画に使っている）
+ArtSource/              # Blender の元データ（.blend）。Unity には入れない
 ```
+
+3D モデルの作り方と決定事項は [docs/art.md](docs/art.md)。`.blend` / `.fbx` / `.png` は Git LFS で扱う。
 
 `Assets/Settings/SampleSceneProfile.asset` は名前がテンプレートのままだが、PC / Mobile の URP アセットが参照している。削除しない。
 
