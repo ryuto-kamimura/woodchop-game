@@ -63,8 +63,10 @@ git lfs unlock ArtSource/<部品名>.blend
 ## 作り方
 
 1. `ArtSource/_Template.blend` をコピーして `ArtSource/<部品名>.blend` を作り、編集前に `git lfs lock` する（「2 人で並行して作る」）。Blender で形を作り、部品のメッシュを `Export` コレクションに入れる。原点は、地面に置く物は底面の中心、手に持つ物は握る位置にする。
-2. 模様は Blender のマテリアルで作り、UV を展開して画像に焼き付ける（色と Normal）。焼き付けの元マテリアルは Fake User を付けて `.blend` に残す。
-3. Unity 用に、焼き付けた画像だけを使うマテリアルに差し替えて `.blend` を保存する。
+2. 模様は Blender のマテリアルで作り、UV を展開する。部品のメッシュに元マテリアルを割り当てる。1 パーツは 1 メッシュにし、複数あるときは結合する。
+3. `tools/blender/bake_textures.py` で BaseColor と Normal を PNG に焼き付ける（下の「焼き付け設定」）。`Assets/_WoodChop/Art/<部品名>/<部品名>_BaseColor.png` と `<部品名>_Normal.png` に保存され、メッシュのマテリアルが `M_<部品名>` に差し替わって `.blend` が保存される。元マテリアルは Fake User を付けて `.blend` に残る。
+   - Blender の Python（MCP の `run_python`）から: `runpy.run_path` で `--part <部品名>` を渡して実行する。
+   - コマンドラインから: `blender -b ArtSource/<部品名>.blend --python tools/blender/bake_textures.py -- --part <部品名>`
 4. `tools/blender/export_fbx.py` で `Temp/BlenderExport/<部品名>.fbx` に書き出す（下の「書き出し設定」）。
    - Blender の Python（MCP の `run_python`）から: `runpy.run_path` で `--part <部品名>` を渡して実行する。
    - コマンドラインから: `blender -b ArtSource/<部品名>.blend --python tools/blender/export_fbx.py -- --part <部品名>`
@@ -90,6 +92,23 @@ git lfs unlock ArtSource/<部品名>.blend
 | アニメーション | 書き出さない | 今の部品は動かない |
 
 テンプレートより前に作った `ArtSource/Log.blend` には `Export` コレクションがないので、`--objects Log` のように書き出すメッシュを指定する。
+
+## 焼き付け設定
+
+焼き付け設定は `tools/blender/bake_textures.py` に固定してある。手で Blender のベイク画面から焼き付けない。
+
+| 項目 | 値 | 理由 |
+| --- | --- | --- |
+| エンジン | Cycles（CPU） | 2 人の PC で同じ結果にする |
+| 画像 | 1024×1024 の PNG を 2 枚 | 色と Normal。テクスチャサイズの上限は未定（仮） |
+| BaseColor | Diffuse の Color だけ（照明の影響なし）、sRGB | 色は `_BaseMap` に使う |
+| Normal | 接線空間（+X / +Y / +Z）、Non-Color | `_BumpMap` に使う。Normal 画像は Unity で Normal map にする |
+| 余白 | 16px（`EXTEND`） | UV の継ぎ目に背景色がにじまないようにする |
+| サンプル数 | 16 | ノイズと時間のバランス。`--samples` で変えられる |
+| 出力先 | `Assets/_WoodChop/Art/<部品名>/` | そのまま Unity のテクスチャになる（`--output` で変えられる） |
+| マテリアル | `M_<部品名>` の 1 つに差し替える | 焼き付けた 2 枚の画像だけを使う。Roughness は元マテリアルの数値の平均（リンクされているときは 0.5） |
+
+焼き付けは `Export` コレクションの 1 メッシュに対して行う（`--objects` で指定もできる）。元マテリアルを割り当てた状態で実行する。すでに `M_<部品名>` になっているときは、元マテリアルをメッシュに割り当て直してから実行する。
 
 ## 注意
 
