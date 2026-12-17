@@ -34,3 +34,8 @@
 
 - 操作: エディタを開いているときは `Window > General > Test Runner` の EditMode。閉じているときは `tools/run-tests.ps1`。
 - 成功: 失敗が 0。Unity がこのプロジェクトを開いているときは、スクリプトは起動を中止する。そのときは Test Runner を使う。文書を変えたときは `tools/check-docs.ps1` も失敗 0。
+
+## 7. 部品の大きさを見る
+
+- 操作: `Assets/_WoodChop/Scenes/ArtLineup.unity` を開き、Play Mode にする。
+- 成功: 丸太（`Log`）と 1.8m の人型（`HumanRef_180cm`、青いカプセル）が地面に並んで見え、大きさを比べられる。Console に新しい Error がない。
