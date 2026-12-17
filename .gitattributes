@@ -29,3 +29,8 @@
 *.ogg binary
 *.ttf binary
 *.otf binary
+
+# Git LFS: 3D の元データと書き出したモデル・テクスチャ（ArtSource/ と Assets/ の両方）
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.fbx filter=lfs diff=lfs merge=lfs -text
+*.png filter=lfs diff=lfs merge=lfs -text

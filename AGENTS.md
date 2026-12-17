@@ -11,6 +11,7 @@ Unity 6.6（URP / 3D）の巻き割りゲーム。Windows で、AI が実装し�
 | [docs/architecture.md](docs/architecture.md) | クラスの担当 |
 | [docs/check.md](docs/check.md) | 動作確認の手順 |
 | [docs/words.md](docs/words.md) | 用語 |
+| [docs/art.md](docs/art.md) | 3D モデルの作り方（Blender → Unity） |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | ブランチ、Issue、Pull Request |
 
 仕様とコードが違うときは人が決める。AI は頼まれるまで、どちらかへ勝手に揃えない。差は `docs/game.md` の「実装との差」に書いてある。
@@ -95,5 +96,6 @@ Unity がこのプロジェクトを開いているときは起動を中止す�
 - `main` へは Pull Request で入れる。
 - コミットの 1 行目は `種類: 日本語で、なぜ変えたか`。例: `feat: 丸太を3回で割れるようにする`
 - `Library/`、`Temp/`、`Logs/`、`UserSettings/` はコミットしない。
+- Blender の元データは `ArtSource/` に置く。`*.blend` `*.fbx` `*.png` は Git LFS で扱う。
 - シーンと Prefab の競合は `tools/setup-git-smartmerge.ps1` の SmartMerge を使う。
 - 2 人で同じシーンを同時に編集しない。
