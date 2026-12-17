@@ -3,6 +3,8 @@
   "rootNamespace": "WoodChop.Tests",
   "references": [
     "WoodChop",
+    "WoodChop.Core",
+    "WoodChop.Config",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],

@@ -1,0 +1,16 @@
+name: Docs
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  links:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 文書のリンクと確認番号を検査する
+        shell: pwsh
+        run: ./tools/check-docs.ps1

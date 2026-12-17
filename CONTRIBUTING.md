@@ -10,11 +10,11 @@
 
 | 種類 | 例 | 使うとき |
 | --- | --- | --- |
-| `feat` | `feat/chop-on-click` | 遊びに見える機能 |
+| `feat` | `feat/chop-on-click` | プレイヤーが触る機能 |
 | `fix` | `fix/score-not-reset` | 不具合 |
 | `test` | `test/chop-session` | テストの追加・修正 |
-| `docs` | `docs/contributing` | ドキュメントだけ |
-| `chore` | `chore/editor-settings` | 環境や整理。遊びは変わらない |
+| `docs` | `docs/contributing` | 文書だけ |
+| `chore` | `chore/editor-settings` | 環境や整理。ゲームの動作は変わらない |
 
 一つのブランチでは一つのことだけをします。長くても数日で Pull Request にします。
 
@@ -43,14 +43,15 @@ GitHub の **New issue** でテンプレートを選びます。
 | テンプレート | ラベル | 書くこと |
 | --- | --- | --- |
 | バグ | `bug` | 何が起きたか、期待したこと、再現手順 |
-| タスク | `enhancement` | やりたいこと、Play Mode でどうなれば完了か |
+| タスク | `enhancement` | やりたいこと、`docs/check.md` のどの確認で完了か |
 
 タイトルは短い日本語にします。例: `割ったあとにスコアが増えない`
 
 ## Pull Request
 
 - タイトルはコミットと同じ形にします。例: `feat: 丸太を3回で割れるようにする`
-- 本文の確認欄を埋め、関連 Issue に `Closes #番号` を書きます。
+- 本文の確認欄を埋める。関連する Issue があれば `Closes #番号` を書く。
+- ゲーム仕様を変えたときは、変えた節を書く。動作確認は `docs/check.md` の番号で書く。
 - 承認は必須ではありません（0 人でもマージできます）。作者以外の確認は推奨します。
 - マージは **Merge commit** か **Squash and merge** を使います。**Rebase and merge** は使いません。
 - マージ後、そのブランチは自動で削除されます。
@@ -76,7 +77,7 @@ GitHub の **New issue** でテンプレートを選びます。
 2. Issue を作り、ブランチを切る。
 3. Unity Hub でこのフォルダを開く。
 4. 作業する。ロジックを変えたら EditMode テストを足す。
-5. EditMode テストを実行する。エディタを開いているときは `Window > General > Test Runner`、閉じているときは `.\tools\run-tests.ps1`。
+5. EditMode テストを実行する。エディタを開いているときは `Window > General > Test Runner`、閉じているときは `.\tools\run-tests.ps1`。文書を変えたときは `.\tools\check-docs.ps1` も実行する。
 6. Play Mode で触り、Console に新しい Error がないことを確認する。
 7. push して Pull Request を作る。
 
