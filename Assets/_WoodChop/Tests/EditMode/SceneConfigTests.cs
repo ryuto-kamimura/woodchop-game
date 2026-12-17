@@ -78,12 +78,62 @@ namespace WoodChop.Tests
                 AssertAssigned(chop, "tool");
                 AssertAssigned(chop, "sellPoint");
                 AssertAssigned(spawner, "playerState");
-                AssertAssigned(spawner, "trunkMaterial");
-                AssertAssigned(spawner, "leafMaterial");
                 AssertAssigned(progression, "playerState");
                 AssertAssigned(progression, "catalog");
                 AssertAssigned(progression, "motor");
                 AssertAssigned(progression, "chopController");
+            }
+            finally
+            {
+                EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        [Test]
+        public void MainScene_TreePlacementsMatchZones()
+        {
+            Scene scene = OpenMain();
+            try
+            {
+                TreeSpawner spawner = FindInScene<TreeSpawner>(scene);
+                Assert.IsNotNull(spawner, "TreeSpawner がシーンにありません。");
+
+                SerializedProperty placements = new SerializedObject(spawner).FindProperty("placements");
+                Assert.IsNotNull(placements, "TreeSpawner に placements がありません。");
+                Assert.AreEqual(30, placements.arraySize, "木は 30 本です（docs/game.md）。");
+
+                int small = 0;
+                int medium = 0;
+                int large = 0;
+                for (int i = 0; i < placements.arraySize; i++)
+                {
+                    SerializedProperty placement = placements.GetArrayElementAtIndex(i);
+                    Assert.IsNotNull(
+                        placement.FindPropertyRelative("visual").objectReferenceValue,
+                        i + " 番目の木の見た目が未設定です。");
+
+                    int logs = placement.FindPropertyRelative("logs").intValue;
+                    if (logs == 10)
+                    {
+                        small++;
+                    }
+                    else if (logs == 30)
+                    {
+                        medium++;
+                    }
+                    else if (logs == 60)
+                    {
+                        large++;
+                    }
+                    else
+                    {
+                        Assert.Fail(i + " 番目の木のログ量 " + logs + " はゾーンの値（10 / 30 / 60）ではありません。");
+                    }
+                }
+
+                Assert.AreEqual(12, small, "浜辺（HP 10）は 12 本です。");
+                Assert.AreEqual(12, medium, "林（HP 30）は 12 本です。");
+                Assert.AreEqual(6, large, "奥（HP 60）は 6 本です。");
             }
             finally
             {

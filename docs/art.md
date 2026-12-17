@@ -74,7 +74,7 @@ Blender では「白い Diffuse → Shader to RGB → 明るさ → 上の色の
 
 ### Unity の見本シーン（`StyleBaseline`）
 
-`Assets/_WoodChop/Scenes/StyleBaseline.unity` に、見本の場面を Unity で再現してある。ゲームの `Main` とは別のシーン。
+`Assets/_WoodChop/Scenes/StyleBaseline.unity` に、見本の場面を Unity で再現してある。ゲームの `Main` も同じ島・桟橋・売り場を使う（下の「`Main` での使い方」）。
 
 | 項目 | 内容 |
 | --- | --- |
@@ -88,6 +88,14 @@ Blender では「白い Diffuse → Shader to RGB → 明るさ → 上の色の
 Unity の `WoodChop/Toon` は、太陽の光とその影だけで段を決める。Blender の空からの光は `_Ambient` で代わりにしている。
 
 Blender で見本を直したら、`StyleBaseline.blend` で頂点色 `Col` を作り直し、`Col` 以外の色の属性を外したコピーを `tools/blender/export_fbx.py` で書き出して、`StyleBaseline.fbx` を置き換える。
+
+### `Main` での使い方
+
+- `Environment/IslandArt` に `StyleBaseline.fbx` を置き、その中の木 30 本（`Tree_*`）は非表示にしている。切れる木は `TreeSpawner` が出す。
+- 切れる木の見た目は `Assets/_WoodChop/Prefabs/Trees/Tree_S_0`〜`Tree_L_2`（浜辺 S、林 M、奥 L。各 3 種）。元は `Assets/_WoodChop/Art/Trees/Trees.fbx`。
+- 木の位置・向き・ログ量は、`TreeSpawner` の `placements` に 1 本ずつ入れてある。見本の木と同じ位置。
+- 歩ける範囲は、島・桟橋・トラックなどに付けた MeshCollider と、波打ち際と桟橋の両側に並べた透明な壁（`Environment/Boundary`）で決める。
+- 売り場（`SellPoint`）はトラックの後ろ、プレイヤーの開始位置は桟橋の付け根。
 
 ### Unity との差
 
@@ -145,7 +153,7 @@ git lfs unlock ArtSource/<部品名>.blend
 
 - 作る部品の一覧（木、切り株、道具、岩、島の地面など）と、それぞれの寸法
 - 部品ごとの三角形の数とテクスチャサイズの上限（木だけは「デザインの基準」に目安がある）
-- ゲームの `Main` シーンや今の丸太を、この見た目に置き換えるか（今は `StyleBaseline` シーンだけ）
+- 今の丸太（`Log`）を、この見た目に置き換えるか
 - 丸太をシーンのどこに、何に使うか（今は見た目の確認だけ）
 
 ## 作り方
@@ -217,7 +225,7 @@ git lfs unlock ArtSource/<部品名>.blend
 - Blender の UI が日本語だと、Python で作ったノードの名前も日本語になる（`Principled BSDF` が `プリンシプルBSDF`）。ノードは名前ではなく `type` で探す。
 - `orphans_purge` で未使用データを掃除すると、Fake User のない焼き付け元マテリアルも消える。
 - Blender の Z 上は、FBX 書き出しで Unity の Y 上になる。丸太では向き・大きさともそのまま合った。
-- `Main` の島は円柱で、上面は Y=0。
+- `Main` の島の平らな部分は Y=0。
 
 ## 部品
 
