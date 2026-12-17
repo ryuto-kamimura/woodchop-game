@@ -3,33 +3,32 @@ using UnityEngine;
 namespace WoodChop
 {
     /// <summary>
-/// 島に木を配置する。木は再生成しない。
-/// 本数の正本は docs/game.md。今の配置との差もそこに書いてある。
+    /// 島に木を配置する。木は再生成しない。
+    /// 本数とゾーンの正本は docs/game.md。配置はシーンの placements に 1 本ずつ持つ。
     /// </summary>
     public sealed class TreeSpawner : MonoBehaviour
     {
+        /// <summary>木 1 本の置き場所、見た目、HP（= 取れるログ量）。</summary>
+        [System.Serializable]
+        private sealed class TreePlacement
+        {
+            [SerializeField] private GameObject visual;
+            [SerializeField] private Vector3 position;
+            [SerializeField] private float yaw;
+            [SerializeField] private int logs = 10;
+
+            public GameObject Visual => visual;
+            public Vector3 Position => position;
+            public float Yaw => yaw;
+            public int Logs => logs;
+        }
+
         [SerializeField] private PlayerState playerState;
-        [SerializeField] private Material trunkMaterial;
-        [SerializeField] private Material leafMaterial;
+        [SerializeField] private TreePlacement[] placements = new TreePlacement[0];
 
-        [Header("Rings")]
-        [SerializeField] private int innerCount = 6;
-        [SerializeField] private float innerRadius = 4.5f;
-        [SerializeField] private float innerAngleOffset = 30f;
-        [SerializeField] private int middleCount = 12;
-        [SerializeField] private float middleRadius = 8.5f;
-        [SerializeField] private float middleAngleOffset = 15f;
-        [SerializeField] private int outerCount = 12;
-        [SerializeField] private float outerRadius = 11.5f;
-        [SerializeField] private float outerAngleOffset = 15f;
-
-        [Header("Logs and size")]
-        [SerializeField] private int smallLogs = 10;
-        [SerializeField] private int mediumLogs = 30;
-        [SerializeField] private int largeLogs = 60;
-        [SerializeField] private float smallHeight = 2.2f;
-        [SerializeField] private float mediumHeight = 3.2f;
-        [SerializeField] private float largeHeight = 4.4f;
+        [Header("Hit collider")]
+        [SerializeField] private float trunkRadius = 0.35f;
+        [SerializeField] private float trunkHeight = 3f;
 
         private void Start()
         {
@@ -39,63 +38,43 @@ namespace WoodChop
                 return;
             }
 
-            Spawn();
-            playerState.Progress.Register(innerCount + middleCount + outerCount);
+            int spawned = 0;
+            for (int i = 0; i < placements.Length; i++)
+            {
+                if (SpawnTree(i, placements[i]))
+                {
+                    spawned++;
+                }
+            }
+
+            playerState.Progress.Register(spawned);
         }
 
-        private void Spawn()
+        private bool SpawnTree(int index, TreePlacement placement)
         {
-            for (int i = 0; i < innerCount; i++)
+            if (placement == null || placement.Visual == null)
             {
-                SpawnTree(i, innerCount, innerRadius, innerAngleOffset, mediumLogs, mediumHeight);
+                Debug.LogError("TreeSpawner: " + index + " 番目の木に見た目が設定されていません。", this);
+                return false;
             }
 
-            for (int i = 0; i < middleCount; i++)
-            {
-                SpawnTree(i, middleCount, middleRadius, middleAngleOffset, smallLogs, smallHeight);
-            }
-
-            for (int i = 0; i < outerCount; i++)
-            {
-                bool isLarge = i % 2 == 0;
-                SpawnTree(
-                    i,
-                    outerCount,
-                    outerRadius,
-                    outerAngleOffset,
-                    isLarge ? largeLogs : mediumLogs,
-                    isLarge ? largeHeight : mediumHeight);
-            }
-        }
-
-        private void SpawnTree(int index, int count, float radius, float angleOffset, int logs, float height)
-        {
-            float angle = (angleOffset + 360f * index / count) * Mathf.Deg2Rad;
-            Vector3 position = new Vector3(Mathf.Cos(angle) * radius, 0f, Mathf.Sin(angle) * radius);
-
-            GameObject root = new GameObject("Tree");
+            GameObject root = new GameObject("Tree_" + index.ToString("00"));
             root.transform.SetParent(transform, false);
-            root.transform.localPosition = position;
+            root.transform.localPosition = placement.Position;
+            root.transform.localRotation = Quaternion.Euler(0f, placement.Yaw, 0f);
 
-            GameObject trunk = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            trunk.name = "Trunk";
-            trunk.transform.SetParent(root.transform, false);
-            float thickness = Mathf.Lerp(0.6f, 0.9f, Mathf.InverseLerp(smallHeight, largeHeight, height));
-            trunk.transform.localScale = new Vector3(thickness, height * 0.5f, thickness);
-            trunk.transform.localPosition = new Vector3(0f, height * 0.5f, 0f);
-            trunk.GetComponent<MeshRenderer>().sharedMaterial = trunkMaterial;
+            GameObject visual = Instantiate(placement.Visual, root.transform, false);
+            visual.name = "Visual";
 
-            GameObject canopy = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            canopy.name = "Canopy";
-            canopy.transform.SetParent(root.transform, false);
-            float canopyScale = height * 0.75f;
-            canopy.transform.localScale = new Vector3(canopyScale, canopyScale * 0.8f, canopyScale);
-            canopy.transform.localPosition = new Vector3(0f, height + canopyScale * 0.2f, 0f);
-            canopy.GetComponent<MeshRenderer>().sharedMaterial = leafMaterial;
-            Destroy(canopy.GetComponent<Collider>());
+            // 斧が当たる幹の判定。見た目の葉には判定を付けない
+            CapsuleCollider hit = root.AddComponent<CapsuleCollider>();
+            hit.radius = trunkRadius;
+            hit.height = trunkHeight;
+            hit.center = new Vector3(0f, trunkHeight * 0.5f, 0f);
 
             TreeTarget target = root.AddComponent<TreeTarget>();
-            target.Initialize(logs, trunk.transform, canopy.transform, playerState.Progress);
+            target.Initialize(placement.Logs, null, visual.transform, playerState.Progress);
+            return true;
         }
     }
 }

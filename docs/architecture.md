@@ -82,8 +82,8 @@ Assets/_WoodChop/
 | `PlayerState` | お金、ログ、島の進行、記録を 1 か所に持つ |
 | `PlayerProgression` | 購入結果を移動と伐採へ反映する |
 | `ChopController` | 木を切る。売り場では `E` で売る |
-| `TreeSpawner` | 島に木を並べる。本数の正本は [game.md](game.md)。今の差もそこに書いてある |
-| `TreeTarget` | 1 本の木の見た目と HP |
+| `TreeSpawner` | 島に木を並べる。位置・向き・ログ量・見た目はシーンの `placements` に 1 本ずつ持つ。本数の正本は [game.md](game.md) |
+| `TreeTarget` | 1 本の木の HP と、切られたときの縮小と消滅 |
 | `GameHud` | 所持金、ログ、残りの木、伐採率 |
 | `HudFont` | HUD の文字 |
 | `ShopView` | ショップ |
