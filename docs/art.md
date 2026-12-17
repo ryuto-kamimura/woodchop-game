@@ -110,6 +110,20 @@ git lfs unlock ArtSource/<部品名>.blend
 
 焼き付けは `Export` コレクションの 1 メッシュに対して行う（`--objects` で指定もできる）。元マテリアルを割り当てた状態で実行する。すでに `M_<部品名>` になっているときは、元マテリアルをメッシュに割り当て直してから実行する。
 
+## 展示シーン（`ArtLineup`）
+
+`Assets/_WoodChop/Scenes/ArtLineup.unity` に、作った部品と 1.8m の人型の目安を並べる。Play Mode で見た目と大きさを確認し、Pull Request には Game View のスクリーンショットを貼る（`Assets/Screenshots/` はリポジトリにコミットしない）。
+
+| オブジェクト | 役割 |
+| --- | --- |
+| `Log` | `Assets/_WoodChop/Art/Log/Log.fbx` を配置し、`M_Log` を割り当てたもの |
+| `HumanRef_180cm` | 高さ 1.8m のカプセル。大きさを比べる目安 |
+| `Ground` | 地面（20m×20m） |
+| `Main Camera` | 展示用のカメラ（FOV 35） |
+| `Directional Light` | 主光源 |
+
+参照用のマテリアルは `Assets/_WoodChop/Art/Reference/` に置く。部品を増やしたら `ArtLineup` にも並べて大きさを見比べる。
+
 ## 注意
 
 - Blender の UI が日本語だと、Python で作ったノードの名前も日本語になる（`Principled BSDF` が `プリンシプルBSDF`）。ノードは名前ではなく `type` で探す。
