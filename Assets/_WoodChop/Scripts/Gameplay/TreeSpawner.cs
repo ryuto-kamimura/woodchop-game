@@ -3,8 +3,8 @@ using UnityEngine;
 namespace WoodChop
 {
     /// <summary>
-    /// 島に木を配置する。木は再生成しない。
-    /// 本数と内訳は docs/mvp.md の 12 / 12 / 6 本に合わせている。
+/// 島に木を配置する。木は再生成しない。
+/// 本数の正本は docs/game.md。今の配置との差もそこに書いてある。
     /// </summary>
     public sealed class TreeSpawner : MonoBehaviour
     {

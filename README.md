@@ -4,7 +4,7 @@ Unity 6.6 / URP / 3D の巻き割りゲームです。Windows で、2 人と AI 
 
 ![スターターシーン](Assets/Screenshots/starter-scene.png)
 
-遊びの最初の目標は [docs/milestone.md](docs/milestone.md) です。
+読む順は、最初の目標 [docs/goal.md](docs/goal.md)、ゲーム仕様 [docs/game.md](docs/game.md)、動作確認 [docs/check.md](docs/check.md)、用語 [docs/words.md](docs/words.md) です。
 
 ## 必要なもの
 
