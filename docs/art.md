@@ -11,8 +11,48 @@ Blender は部品を作る場所、Unity は配置する場所と分ける。AI 
 | 元データ | `ArtSource/<部品名>.blend`。`Assets/` の外に置く |
 | Unity に入れるもの | 書き出した FBX、テクスチャ、URP のマテリアルだけ。`Assets/_WoodChop/Art/<部品名>/` に置く |
 | 書き出し形式 | FBX。GLB は glTFast パッケージが要るので、追加する前に人間に確認する |
-| Git LFS | `*.blend` `*.fbx` `*.png` を LFS で扱う（`.gitattributes`）。各 PC で一度 `git lfs install` を実行する |
+| Git LFS | `*.blend` `*.fbx` `*.png` を LFS で扱う（`.gitattributes`）。`*.blend` は `lockable` で、編集前に `git lfs lock` する。各 PC で一度 `git lfs install` を実行する |
 | 進め方 | 最初の 1 つ（丸太）で手順を通した。以降はいくつかまとめて作り、グループごとに Unity に入れて Game View で確認する |
+
+## 2 人で並行して作る
+
+`.blend` は差分を合体できない。同じファイルを 2 人で同時に編集すると、片方の作業が消える。そこで、1 部品を 1 人が担当し、編集する前にファイルをロックする。
+
+### 担当
+
+- 1 部品 = 1 人。Issue か Pull Request の本文に `担当: @ユーザー名` と書く。
+- 担当以外の人は、その部品の `.blend` と書き出したファイルを編集しない。
+- 担当を交代するときは、前の担当者がロックを解除してから、次の担当者がロックする。
+
+### ファイルのロック
+
+作業を始める前に、編集する `.blend` をロックする。
+
+```powershell
+git lfs lock ArtSource/<部品名>.blend
+git lfs locks
+```
+
+- `git lfs locks` で、今だれがどのファイルをロックしているか確認できる。
+- ほかの人がロックしているファイルは、編集も push もしない。触る必要があるときは担当者に相談する。
+- ロックしていない `.blend` を push しようとすると、Git LFS が push を止める。
+- 解除は、Pull Request がマージされたとき、または作業をやめるときに、ロックした本人が行う。
+
+```powershell
+git lfs unlock ArtSource/<部品名>.blend
+```
+
+- 新しく作る `.blend` も、編集を始める前にロックする。
+- `ArtSource/_Template.blend` も同じルールでロックする。
+- `tools/blender/` の共通スクリプトは 2 人で同時に編集せず、小さな Pull Request で変更する。
+
+### 各 PC で 1 回だけの準備
+
+- `git lfs install` を実行する。
+- Blender 5.3 系を入れる。2 人で同じバージョンにそろえる。
+- Blender に MCP for Blender アドオンを入れ、N パネルから接続する。
+- Unity の `Window > MCP for Unity > Generative > Blender Bridge` に、blender-mcp のチェックアウト（`addon.py` があるフォルダ）のパスを入れる。
+- Claude アプリの `claude_desktop_config.json` に stdio の `unityMCP` があると、プロジェクトの `.mcp.json` の HTTP 接続が使われなくなるので消す。
 
 ## まだ決めていないこと
 

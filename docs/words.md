@@ -16,3 +16,4 @@
 | Console | Unity のエラーと警告が出る窓。 |
 | Pull Request | 変更を `main` に取り込むための提案。 |
 | Issue | 直したいこと、足したいことのメモ。実装の前に書く。 |
+| ロック（`git lfs lock`） | `.blend` を 2 人で同時に編集しないよう、作業する人が付ける「使用中」の印。解除は `git lfs unlock`。 |
