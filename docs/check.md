@@ -39,3 +39,8 @@
 
 - 操作: `Assets/_WoodChop/Scenes/ArtLineup.unity` を開き、Play Mode にする。
 - 成功: 丸太（`Log`）と 1.8m の人型（`HumanRef_180cm`、青いカプセル）が地面に並んで見え、大きさを比べられる。Console に新しい Error がない。
+
+## 8. デザインの基準を見る
+
+- 操作: `Assets/_WoodChop/Scenes/StyleBaseline.unity` を開き、Play Mode にする。
+- 成功: Game View に、売り場の赤いトラックと桟橋、木の茂った島、ターコイズの海、白い雲の空が見える。`docs/images/style/sell-point.png` と色や陰影の雰囲気がそろっている。Console に新しい Error がない。
